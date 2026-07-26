@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const poll_controller_1 = require("../controllers/poll.controller");
+const router = (0, express_1.Router)();
+router.post("/", auth_middleware_1.protect, poll_controller_1.createPollController);
+router.post("/:id/vote", auth_middleware_1.protect, poll_controller_1.votePollController);
+router.get("/:id", auth_middleware_1.protect, poll_controller_1.getPollController);
+router.get("/trip/:tripId", auth_middleware_1.protect, poll_controller_1.getPollsByTripController);
+exports.default = router;

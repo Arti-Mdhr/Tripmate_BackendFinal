@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_middleware_1 = require("../middleware/auth.middleware");
+const packing_controller_1 = require("../controllers/packing.controller");
+const router = (0, express_1.Router)();
+router.post("/", auth_middleware_1.protect, packing_controller_1.createPackingController);
+router.get("/trip/:tripId", auth_middleware_1.protect, packing_controller_1.getPackingController);
+router.put("/:id", auth_middleware_1.protect, packing_controller_1.updatePackingController);
+router.delete("/:id", auth_middleware_1.protect, packing_controller_1.deletePackingController);
+exports.default = router;
